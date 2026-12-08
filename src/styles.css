@@ -14,3 +14,33 @@
 
 /* Mandatory GPS access gate for public map pages */
 .gps-gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#102b46,#1e4968)}.gps-gate-card{width:min(100%,470px);padding:36px;background:#fff;border-radius:18px;box-shadow:0 24px 70px #071a2b55;text-align:center}.gps-gate-icon{width:66px;height:66px;margin:0 auto 22px;border-radius:18px;background:#eaf3fb;color:#285779;display:grid;place-items:center}.gps-gate-card .eyebrow{justify-content:center}.gps-gate-card h1{font:800 27px/1.2 Manrope,sans-serif;letter-spacing:-.04em;color:#173650;margin:13px 0}.gps-gate-card p{font-size:13px;line-height:1.8;color:#697b8b;margin:0 0 22px}.gps-gate-card small{display:block;font-size:10px;line-height:1.7;color:#8996a2;margin-top:15px}.gps-gate-error{display:flex;align-items:flex-start;gap:8px;text-align:left;background:#fff0ef;color:#a33e39;padding:11px;border-radius:8px;font-size:11px;margin-top:13px}
+
+
+/* Mobile-first field digitizing improvements */
+.pick-map{height:clamp(380px,58vh,620px);touch-action:pan-x pan-y}
+.pick-map .map-canvas{height:100%;width:100%}
+.digitize-toolbar{align-items:center}
+.map-expand-button{margin-left:auto}
+.map-instruction{max-width:calc(100% - 20px);font-size:12px;line-height:1.4;gap:9px}
+.map-instruction button{margin-left:auto;flex-shrink:0;border:0;border-radius:7px;background:#244e70;color:#fff;padding:9px 11px;font-size:11px;font-weight:700}
+.leaflet-control-zoom a{width:42px!important;height:42px!important;line-height:42px!important;font-size:24px!important}
+.pick-map-expanded{position:fixed!important;inset:0!important;z-index:3000!important;width:100vw!important;height:100dvh!important;max-height:none!important;border:0!important;border-radius:0!important;background:#fff}
+.pick-map-expanded .map-canvas{height:100dvh!important}
+.pick-map-expanded .map-instruction{bottom:calc(14px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:none;padding:10px 12px;font-size:12px}
+@media(max-width:700px){
+  .form-page{padding:22px 10px 45px}
+  .form-card,.submit-card{padding:15px;border-radius:13px}
+  .form-section-title{gap:10px;margin-bottom:14px}
+  .form-section-title h2{font-size:16px}
+  .form-section-title p{font-size:12px;line-height:1.55}
+  .digitize-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+  .digitize-toolbar .btn{min-height:46px;padding:10px 8px;font-size:12px;white-space:normal}
+  .digitize-toolbar .map-expand-button{margin:0;grid-column:1/-1}
+  .pick-map{height:58vh;min-height:390px;max-height:620px;border-radius:11px}
+  .map-instruction{left:8px;bottom:8px;padding:9px 10px;font-size:11px;max-width:calc(100% - 16px)}
+  .coordinates{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:12px}
+  .leaflet-control-zoom{margin-top:12px!important;margin-left:12px!important}
+  .leaflet-control-zoom a{width:46px!important;height:46px!important;line-height:46px!important;font-size:27px!important}
+  .pick-map-expanded .leaflet-control-zoom{margin-top:calc(12px + env(safe-area-inset-top))!important}
+  .pick-map-expanded .map-instruction{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:none}
+}
